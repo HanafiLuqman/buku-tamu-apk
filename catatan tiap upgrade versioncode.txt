@@ -1,0 +1,4 @@
+catatan versi dan vesioncode
+1. versioncode 1 = build awal aplikasi
+2. versioncode 2 = perbaikan pada versi animasi, tata letak titik tiga,
+3. versioncode 3 = tambah pengaturan di hp, ubah tampilan, perbaikan navigasi, 

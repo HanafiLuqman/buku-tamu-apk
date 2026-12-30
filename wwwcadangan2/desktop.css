@@ -1,0 +1,73 @@
+/* =====================================================================
+   desktop.css : tampilan khusus aplikasi PC (Electron)
+   Dimuat setelah style.css. Hanya berisi perbedaan, dan semua aturan
+   diawali "html.desktop" supaya HP tidak terpengaruh.
+   ===================================================================== */
+
+/* uji awal: navigasi dibuat lebih besar */
+html.desktop #nav a { padding: 16px 24px; font-size: 1.05rem; }
+
+/* ===== Tahap 2: sidebar lengkap ===== */
+html.desktop { --sb: 250px; }                                   /* lebar sidebar. Ubah di sini saja. */
+html.desktop #nav { width: var(--sb); }
+html.desktop main { margin-left: var(--sb); }
+html.desktop #bulk { left: var(--sb); }
+
+/* tombol tambah tamu di puncak sidebar */
+html.desktop #tambahpc { margin: 16px; padding: 14px 16px; font-size: 1.05rem; background: var(--gold); color: #261F00; }
+
+/* tombol melayang dan ikon titik tiga tidak dipakai di PC */
+html.desktop #fab, html.desktop #gear { display: none; }
+
+/* menu titik tiga tidak dipakai di PC (isinya pindah ke halaman Pengaturan).
+   Elemennya tetap ada di halaman karena tombol-tombolnya masih dipakai kode. */
+html.desktop #menu { display: none !important; }
+
+/* ===== Warna hover (terang dan gelap) ===== */
+html.desktop { --hv-bg: #FFEFAC; --hv-fg: #391E10; }
+html.desktop[data-t=dark] { --hv-bg: #5C4B00; --hv-fg: #FFE573; }
+@media (prefers-color-scheme: dark) { html.desktop:not([data-t]) { --hv-bg: #5C4B00; --hv-fg: #FFE573; } }
+
+/* ===== Navigasi: ikon, tanpa garis pembatas ===== */
+html.desktop #nav a { display: flex; align-items: center; gap: 14px; transition: background-color .2s, color .2s; }
+html.desktop #nav a + a { border-top: 0; }
+html.desktop #nav a::before {                                 /* ikon, warnanya mengikuti warna teks */
+  content: ""; display: block; position: static; border: 0;
+  width: 22px; height: 22px; flex: none;
+  background-color: currentColor;
+  -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat;
+}
+html.desktop #nav a:hover { background: var(--hv-bg); color: var(--hv-fg); font-weight: 700; }
+
+/* 4 baris untuk icon*/
+html.desktop #nav a[data-p=data] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E"); }
+html.desktop #nav a[data-p=kelola] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z'/%3E%3C/svg%3E"); }
+html.desktop #nav a[data-p=lapor] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6M8 13h8M8 17h8'/%3E%3C/svg%3E"); }
+html.desktop #nav a[data-p=set] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3Ccircle cx='9' cy='6' r='2' fill='black'/%3E%3Ccircle cx='15' cy='12' r='2' fill='black'/%3E%3Ccircle cx='8' cy='18' r='2' fill='black'/%3E%3C/svg%3E"); }
+
+/* ===== Ikon tema di bar atas ===== */
+html.desktop #tema-pc { display: flex; gap: 4px; padding: 0; margin-right: 6px; }
+html.desktop #tema-pc button {
+  width: 40px; height: 40px; padding: 0; display: grid; place-items: center; flex: none;
+  background: none; color: #FFFAE6; border: 1px solid #FFFAE655; border-radius: 8px;
+}
+html.desktop #tema-pc button:hover:not(.on) { background: #FFFAE622; }
+html.desktop #tema-pc button.on { background: var(--gold); color: #261F00; border-color: var(--gold); }
+
+/* ===== Halaman Pengaturan ===== */
+html.desktop .set-judul { margin: 0 0 16px; }
+html.desktop .kartu { background: var(--c); border: 1px solid var(--l); border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; }
+html.desktop .kartu h3 { margin: 0 0 6px; }
+html.desktop .item { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 0; }
+html.desktop .item + .item { border-top: 1px solid var(--l); }
+html.desktop .info { flex: 1; min-width: 0; }
+html.desktop .ket {                                            /* keterangan di dalam bingkai, di bawah judul */
+  margin-top: 8px; padding: 8px 12px; border: 1px solid var(--l); border-radius: 8px;
+  background: var(--bg); color: var(--m); font-size: .9rem; word-break: break-all;
+}
+html.desktop .sb {                                             /* tombol Pengaturan */
+  min-width: 150px; padding: 10px 18px; text-align: center;
+  background: var(--c); color: var(--t); border: 1px solid var(--l); border-radius: 8px;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+html.desktop .sb:hover { background: var(--hv-bg); color: var(--hv-fg); font-weight: 700; border-color: var(--hv-fg); }

@@ -1,0 +1,43 @@
+/* =====================================================================
+   mobile.css : tampilan khusus HP (bukan aplikasi PC)
+   Dimuat setelah style.css dan desktop.css. Semua aturan diawali
+   "html:not(.desktop)" supaya tidak pernah berlaku di aplikasi PC.
+   ===================================================================== */
+
+/* ===== Bar atas: titik tiga diganti tema + kunci ===== */
+html:not(.desktop) #gear { display: none; }
+html:not(.desktop) #menu { display: none !important; }       /* isinya pindah ke halaman Pengaturan */
+html:not(.desktop) #top { gap: 8px; padding-right: 10px; }
+html:not(.desktop) .tt { min-width: 0; }                       /* judul boleh menyusut, tombol tidak */
+html:not(.desktop) .tt b, html:not(.desktop) .tt small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html:not(.desktop) #tema-hp, html:not(.desktop) #kunci2 { flex: none; }
+
+/* ikon tombol tema: tema terang tampil bulan, tema gelap tampil matahari */
+html:not(.desktop) #tema-hp .ik-matahari { display: none; }
+html[data-t=dark]:not(.desktop) #tema-hp .ik-bulan { display: none; }
+html[data-t=dark]:not(.desktop) #tema-hp .ik-matahari { display: block; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-t]):not(.desktop) #tema-hp .ik-bulan { display: none; }
+  html:not([data-t]):not(.desktop) #tema-hp .ik-matahari { display: block; }
+}
+
+/* ===== Navigasi bawah: ikon di atas, tulisan di bawah (hanya layar sempit) ===== */
+@media (max-width: 819px) {
+  html:not(.desktop) #nav a { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 2px 10px; font-size: .75rem; }
+  html:not(.desktop) #nav a::before {
+    content: ""; display: block; width: 22px; height: 22px;
+    background-color: currentColor;
+    -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat;
+  }
+}
+
+/* ===== Halaman Pengaturan ===== */
+html:not(.desktop) .set-judul { margin: 0 0 12px; }
+html:not(.desktop) .kartu { background: var(--c); border: 1px solid var(--l); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; transition: background-color .25s, border-color .25s; }
+html:not(.desktop) .kartu h3 { margin: 0 0 4px; }
+html:not(.desktop) .item { display: flex; flex-direction: column; gap: 10px; padding: 12px 0; }
+html:not(.desktop) .item + .item { border-top: 1px solid var(--l); }
+html:not(.desktop) .ket { margin-top: 6px; padding: 8px 12px; border: 1px solid var(--l); border-radius: 8px; background: var(--bg); color: var(--m); font-size: .9rem; word-break: break-word; transition: background-color .25s, color .25s, border-color .25s; }
+html:not(.desktop) .sb { width: 100%; padding: 12px 16px; text-align: center; font-weight: 600; background: var(--c); color: var(--t); border: 1px solid var(--l); border-radius: 8px; transition: background-color .25s, color .25s, border-color .25s, transform .12s; }
+html:not(.desktop) .sb:active { background: var(--bg); }
+html:not(.desktop) #top { transition: background-color .25s; }

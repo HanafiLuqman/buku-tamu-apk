@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Buku Tamu Kemenhaj Magetan</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="theme-color" content="#391E10">
+    <script>if (window.electronAPI) document.documentElement.classList.add('desktop');</script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="desktop.css">
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+    <div id="lock" class="lock">
+        <div class="box"><img class="lg" src="logo-full.png" alt="Buku Tamu">
+            <h2 id="lt">Buku Tamu</h2>
+            <p id="ls"></p><input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN"><button
+                id="pb" class="b">Masuk</button><button class="lnk" id="lupa">Lupa PIN?</button>
+            <div id="lr" hidden><input id="rc" placeholder="Kode pemulihan" autocapitalize="characters"><input id="np"
+                    type="password" inputmode="numeric" maxlength="8" placeholder="PIN baru"
+                    style="margin-top:8px"><button class="b" id="rb">Atur ulang PIN</button></div>
+        </div>
+    </div>
+    <header id="top"><img id="logo" src="logo.png" alt="Logo Buku Tamu">
+        <div class="tt"><b>Buku Tamu</b><small>Kemenhaj Magetan</small></div>
+        <div class="seg hanya-pc" id="tema-pc">
+            <button data-t="light" aria-label="Tema terang" title="Tema terang"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></button>
+            <button data-t="dark" aria-label="Tema gelap" title="Tema gelap"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        </div>
+        <button class="ib hanya-hp" id="tema-hp" aria-label="Ganti tema" title="Ganti tema">
+            <svg class="ik-bulan" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="ik-matahari" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+        <button class="ib" id="kunci2" aria-label="Kunci aplikasi"><svg viewBox="0 0 24 24" width="22" height="22"
+                fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="5" y="11" width="14" height="9" rx="2" />
+                <path d="M8 11V8a4 4 0 018 0v3" />
+            </svg></button>
+        <button class="ib" id="gear" aria-label="Pengaturan"><svg viewBox="0 0 24 24" width="22" height="22"
+                fill="currentColor">
+                <circle cx="12" cy="5" r="2" />
+                <circle cx="12" cy="12" r="2" />
+                <circle cx="12" cy="19" r="2" />
+            </svg></button>
+    </header>
+    <div id="menu" class="menu" hidden><small>Tema tampilan</small>
+        <div class="seg"><button data-t="light">Terang</button><button data-t="dark">Gelap</button><button
+                data-t="">Sistem</button></div>
+        <hr><small id="lb2"></small>
+        <button id="xb">Backup lengkap (Excel)</button><button id="xi">Pulihkan dari backup (Excel)</button><button
+            id="xh">Riwayat perubahan</button>
+            <small id="abstat" hidden></small><button id="abfolder" hidden> pilih lokasi Folder backup otomatis</button>
+        <hr><button id="upin">Ubah PIN</button><button id="kunci">Kunci aplikasi</button><small id="ver"
+            style="padding:8px 4px 2px"></small>
+    </div>
+    <nav id="nav"><button id="tambahpc" class="b hanya-pc">+ Tambah Tamu</button><a data-p="data" class="on">Hari Ini</a><a data-p="kelola">Kelola Data</a><a data-p="lapor">Export Data</a><a data-p="set">Pengaturan</a></nav>
+    <main>
+        <section id="p-data">
+            <div id="st" class="st"></div>
+            <div id="bn2" class="note" hidden></div>
+            <div class="bar"><input id="q" placeholder="Cari nama tamu"><input id="d" type="date"></div>
+            <div id="l1"></div>
+        </section>
+        <section id="p-kelola" hidden>
+            <div class="bar"><input id="q2" placeholder="Cari nama tamu"></div>
+            <div class="dr"><label>Dari<input id="d1" type="date"></label><label>Sampai<input id="d2"
+                        type="date"></label><button class="lnk" id="dc" style="grid-column:1/-1;padding:0 0 4px">Hapus
+                    filter tanggal</button></div><label><input id="td" type="checkbox"
+                    style="width:auto;margin:0 6px 0 0">Tampilkan data terhapus</label><label id="ca" hidden style="color:var(--t);font-weight:600"><input id="cka"
+                    type="checkbox" class="ck" style="display:inline-block;vertical-align:middle;margin-right:8px"><span
+                    id="cat"></span></label>
+            <div id="l2"></div>
+        </section>
+        <section id="p-lapor" hidden>
+            <div class="dr noprint"><label>Dari<input id="lf" type="date"></label><label>Sampai<input id="lu"
+                        type="date"></label></div>
+            <div class="row noprint" style="margin-bottom:10px"><button id="xr" class="b">Export Excel</button><button
+                    id="pr" class="b2">Cetak / PDF</button></div>
+            <div id="kop"></div><b id="cn"></b>
+            <div class="tw">
+                <table id="rt"></table>
+            </div>
+        </section>
+        <p id="s-ver" style="color:var(--m);font-size:.8rem;text-align:center;margin:8px 0 0"></p>
+        <section id="p-set" hidden>
+            <h2 class="set-judul">Pengaturan</h2>
+
+            <div class="kartu">
+                <h3>Cadangan data</h3>
+                <div class="item">
+                    <div class="info"><b>Backup lengkap data tamu (Excel)</b><div class="ket" id="s-lb"></div></div>
+                    <button id="s-xb" class="sb">Backup sekarang</button>
+                </div>
+            <div class="item">
+                <div class="info"><b>Pulihkan data tamu dari backup (Excel)</b><div class="ket">Mengembalikan data dari file backup. Data yang sudah ada dilewati.</div></div>
+                <button id="s-xi" class="sb">Pilih file</button>
+            </div>
+            <div class="item">
+                <div class="info"><b>Riwayat perubahan</b><div class="ket">Catatan edit, hapus, dan pemulihan data.</div></div>
+                <button id="s-xh" class="sb">Lihat</button>
+            </div>
+        </div>
+
+        <div class="kartu hanya-pc">
+            <h3>Backup otomatis</h3>
+            <div class="item">
+                <div class="info"><b>Pilih lokasi folder untuk backup otomatis</b><div class="ket"><span id="s-ab-t"></span><br><span id="s-ab-f"></span></div></div>
+                <button id="s-abf" class="sb">Ubah folder</button>
+            </div>
+        </div>
+
+        <div class="kartu">
+            <h3>Keamanan</h3>
+            <div class="item">
+                <div class="info"><b>PIN aplikasi</b><div class="ket">Ganti PIN yang dipakai untuk membuka aplikasi.</div></div>
+                <button id="s-upin" class="sb">Ubah PIN</button>
+            </div>
+        </div>
+    </section>
+    </main>
+    <button id="fab" aria-label="Tambah tamu"><span>+</span>Tambah Tamu</button>
+    <div id="bulk" hidden><b id="bn"></b><button class="b2" id="bp">Pulihkan</button><button class="b" id="bm"
+            style="background:var(--r)">Hapus permanen</button></div>
+    <div id="sh" class="sh" hidden>
+        <div class="card" id="shc"></div>
+    </div>
+    <div id="cam" hidden><video id="cv" autoplay playsinline muted></video><img id="cp" hidden alt="Hasil foto">
+        <div class="row" id="c1">
+            <button class="b2" id="flip"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
+            <button class="b" id="snap"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+            <button class="b2" id="cx"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="row" id="c2" hidden><button class="b2" id="redo">Ulangi</button><button class="b" id="use">Pakai
+                foto ini</button></div>
+    </div>
+    <div id="toast" hidden></div>
+    <input id="fi" type="file" accept=".xlsx" hidden>
+    <script src="lib/xlsx.full.min.js"></script>
+    <script src="lib/jspdf.umd.min.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
